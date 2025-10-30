@@ -23,11 +23,13 @@ public class IOConsoleHandler implements IOHandler {
 
     @Override
     public String getMainWinningNumbers() {
+        System.out.println(Message.REQUEST_MAIN_WINNING_NUMBERS_MESSAGE.getDisplayText());
         return Console.readLine();
     }
 
     @Override
     public int getBonusWinningNumber() {
+        System.out.println(Message.REQUEST_BONUS_WINNING_NUMBERS_MESSAGE.getDisplayText());
         return readInteger();
     }
 
