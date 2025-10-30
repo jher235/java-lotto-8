@@ -1,4 +1,4 @@
-package lotto.view;
+package lotto.view.failHandler;
 
 import java.util.function.Supplier;
 

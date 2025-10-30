@@ -7,6 +7,8 @@ import lotto.domain.LottoPrize;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoResult;
 import lotto.dto.Lottos;
+import lotto.view.failHandler.FailHandler;
+import lotto.view.io.IOHandler;
 
 public class LottoView {
 

@@ -1,4 +1,4 @@
-package lotto.view;
+package lotto.view.io;
 
 
 import lotto.dto.Lottos;

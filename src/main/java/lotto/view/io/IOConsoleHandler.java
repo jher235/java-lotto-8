@@ -1,4 +1,4 @@
-package lotto.view;
+package lotto.view.io;
 
 
 import camp.nextstep.edu.missionutils.Console;
@@ -6,6 +6,7 @@ import java.util.List;
 import lotto.domain.Lotto;
 import lotto.dto.Lottos;
 import lotto.exception.ErrorMessage;
+import lotto.view.Message;
 
 public class IOConsoleHandler implements IOHandler {
 
