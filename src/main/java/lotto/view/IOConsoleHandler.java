@@ -12,11 +12,7 @@ public class IOConsoleHandler implements IOHandler {
     @Override
     public int getAmount() {
         System.out.println(Message.REQUEST_AMOUNT_MESSAGE.getDisplayText());
-        try {
-            return Integer.parseInt(Console.readLine());
-        }catch (NumberFormatException e){
-            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT.getMessage());
-        }
+        return readInteger();
     }
 
     @Override
@@ -32,7 +28,7 @@ public class IOConsoleHandler implements IOHandler {
 
     @Override
     public int getBonusWinningNumber() {
-        return 0;
+        return readInteger();
     }
 
     private void renderLottoCount(List<Lotto> lottos){
@@ -43,5 +39,13 @@ public class IOConsoleHandler implements IOHandler {
         lottos.stream()
             .map(Lotto::getDisplayLottoNumber)
             .forEach(System.out::println);
+    }
+
+    private int readInteger(){
+        try {
+            return Integer.parseInt(Console.readLine());
+        }catch (NumberFormatException e){
+            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT.getMessage());
+        }
     }
 }

@@ -30,12 +30,30 @@ public class LottoView {
         ioHandler.renderLottos(lottos);
     }
 
+    public WinningNumbers getWinningNumbers(){
+        return failHandler.handle(this::getWinningNumbersLogic);
+    }
+
+    private WinningNumbers getWinningNumbersLogic(){
+        Set<Integer> mainWinningNumbers = getMainWinningNumbers();
+        int bonusWinningNumber = ioHandler.getBonusWinningNumber();
+        lottoInputValidator.validateBonusWinningNumber(mainWinningNumbers, bonusWinningNumber);
+        return WinningNumbers.create(mainWinningNumbers, bonusWinningNumber);
+    }
+
+    private Set<Integer> getMainWinningNumbers(){
+        String line = ioHandler.getMainWinningNumbers();
+        Set<Integer> numbers = Arrays.stream(line.split(WINNING_NUMBER_DELIMITER))
+            .map(Integer::parseInt)
+            .collect(Collectors.toSet());
+        lottoInputValidator.validateMainWinningNumber(numbers);
+        return numbers;
+    }
+
     private int getAmountLogic(){
         int amount = ioHandler.getAmount();
         lottoInputValidator.validateAmount(amount);
         return amount;
     }
-
-
 
 }

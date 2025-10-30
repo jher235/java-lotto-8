@@ -8,5 +8,5 @@ public interface IOHandler {
     int getAmount();
     void renderLottos(Lottos lottos);
     String getMainWinningNumbers();
-
+    int getBonusWinningNumber();
 }

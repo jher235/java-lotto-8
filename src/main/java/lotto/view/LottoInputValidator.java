@@ -19,6 +19,13 @@ public class LottoInputValidator {
         number.forEach(LottoInputValidator::validLottoNumberRange);
     }
 
+    public void validateBonusWinningNumber(Set<Integer> mainNumber, int bonusWinningNumber) {
+        validLottoNumberRange(bonusWinningNumber);
+        if(mainNumber.contains(bonusWinningNumber)){
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATED_NUMBER.getMessage());
+        }
+    }
+
     private static void validLottoNumberRange(int number) {
         if (number > 45 || number < 1) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_NUMBER.getMessage());
