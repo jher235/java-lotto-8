@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 import lotto.domain.Lotto;
+import lotto.domain.LottoPrize;
+import lotto.domain.WinningNumbers;
+import lotto.dto.LottoResult;
 import lotto.dto.Lottos;
 
 public class LottoService {
@@ -18,6 +21,15 @@ public class LottoService {
             .toList();
 
         return Lottos.create(lottos);
+    }
+
+
+    public LottoResult getLottoResult(Lottos lottos, WinningNumbers winningNumbers) {
+
+        return LottoResult.create(lottos.value().stream()
+            .map(winningNumbers::matchedResult)
+            .filter(lottoPrize -> !LottoPrize.NONE.equals(lottoPrize))
+            .toList());
     }
 
     private Lotto createLotto(){
