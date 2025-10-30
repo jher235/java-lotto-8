@@ -44,6 +44,7 @@ public class LottoView {
     private Set<Integer> getMainWinningNumbers(){
         String line = ioHandler.getMainWinningNumbers();
         Set<Integer> numbers = Arrays.stream(line.split(WINNING_NUMBER_DELIMITER))
+            .map(String::trim)
             .map(Integer::parseInt)
             .collect(Collectors.toSet());
         lottoInputValidator.validateMainWinningNumber(numbers);
