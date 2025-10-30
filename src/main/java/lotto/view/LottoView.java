@@ -1,10 +1,14 @@
 package lotto.view;
 
-import java.util.List;
-import lotto.domain.Lotto;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.stream.Collectors;
+import lotto.domain.WinningNumbers;
 import lotto.dto.Lottos;
 
 public class LottoView {
+
+    private final static String WINNING_NUMBER_DELIMITER = ",";
 
     private final IOHandler ioHandler;
     private final LottoInputValidator lottoInputValidator;

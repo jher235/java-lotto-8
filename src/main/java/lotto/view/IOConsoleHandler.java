@@ -25,6 +25,16 @@ public class IOConsoleHandler implements IOHandler {
         renderLottoNumbers(lottos.value());
     }
 
+    @Override
+    public String getMainWinningNumbers() {
+        return Console.readLine();
+    }
+
+    @Override
+    public int getBonusWinningNumber() {
+        return 0;
+    }
+
     private void renderLottoCount(List<Lotto> lottos){
         System.out.println(lottos.size() + Message.RENDER_LOTTO_COUNT.getDisplayText());
     }
