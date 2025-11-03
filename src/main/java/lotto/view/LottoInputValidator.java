@@ -13,8 +13,8 @@ public class LottoInputValidator {
     }
 
     public void validateMainWinningNumber(Set<Integer> number) {
-        if(number.size() < 6){
-            throw new IllegalArgumentException(ErrorMessage.DUPLICATED_NUMBER.getMessage());
+        if(number.size() != 6){
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_NUMBER.getMessage());
         }
         number.forEach(LottoInputValidator::validLottoNumberRange);
     }
