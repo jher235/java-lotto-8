@@ -23,9 +23,7 @@ public class LottoService {
         return Lottos.create(lottos);
     }
 
-
     public LottoResult getLottoResult(Lottos lottos, WinningNumbers winningNumbers) {
-
         return LottoResult.create(lottos.value().stream()
             .map(winningNumbers::matchedResult)
             .filter(lottoPrize -> !LottoPrize.NONE.equals(lottoPrize))

@@ -35,7 +35,7 @@ public class LottoView {
     }
 
     public WinningNumbers getWinningNumbers(){
-        return failHandler.handle(this::getWinningNumbersLogic);
+        return getWinningNumbersLogic();
     }
 
     public void renderLottoResult(LottoResult lottoResult, int amount){
@@ -50,9 +50,8 @@ public class LottoView {
     }
 
     private WinningNumbers getWinningNumbersLogic(){
-        Set<Integer> mainWinningNumbers = getMainWinningNumbers();
-        int bonusWinningNumber = ioHandler.getBonusWinningNumber();
-        lottoInputValidator.validateBonusWinningNumber(mainWinningNumbers, bonusWinningNumber);
+        Set<Integer> mainWinningNumbers = failHandler.handle(this::getMainWinningNumbers);
+        int bonusWinningNumber = failHandler.handle(() -> getBonusWinningNumber(mainWinningNumbers));
         return WinningNumbers.create(mainWinningNumbers, bonusWinningNumber);
     }
 
@@ -64,6 +63,12 @@ public class LottoView {
             .collect(Collectors.toSet());
         lottoInputValidator.validateMainWinningNumber(numbers);
         return numbers;
+    }
+
+    private int getBonusWinningNumber(Set<Integer> mainWinningNumbers){
+        int bonusWinningNumber = ioHandler.getBonusWinningNumber();
+        lottoInputValidator.validateBonusWinningNumber(mainWinningNumbers, bonusWinningNumber);
+        return bonusWinningNumber;
     }
 
     private int getAmountLogic(){
