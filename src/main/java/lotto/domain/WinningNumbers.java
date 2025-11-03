@@ -2,6 +2,9 @@ package lotto.domain;
 
 import java.util.Set;
 
+/**
+ * 검증로직 추가하기
+ */
 public class WinningNumbers {
 
     private final Set<Integer> mainNumbers;
